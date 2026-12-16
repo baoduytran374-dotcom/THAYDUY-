@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Bản đồ sao Natal & Draconic</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Dashboard chiêm tinh Natal và Draconic: bánh xe chuyển động, vị trí hành tinh, góc hợp và hành trình nghiệp quả.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Be+Vietnam+Pro:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0a1f;--ink:#e8e4f4;--mute:#9a94b8;--acc:#e0bd6f;--acc2:#8f7cf0;--line:rgba(224,189,111,.22);--card:rgba(255,255,255,.04);--rose:#e58fb0;--teal:#6fd0c4;font-variant-emoji:text}
+body[data-mode=draconic]{--acc:#7fd6e0;--line:rgba(127,214,224,.25)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(1200px 700px at 70% -10%,#241a52 0,transparent 60%),radial-gradient(900px 600px at 0 100%,#1a1038 0,transparent 55%),var(--bg);color:var(--ink);font:300 16px/1.7 'Be Vietnam Pro',system-ui,sans-serif;transition:--acc .6s}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(1.2px 1.2px at 12% 20%,#fff9 50%,transparent),radial-gradient(1px 1px at 78% 12%,#fff8 50%,transparent),radial-gradient(1.4px 1.4px at 44% 70%,#fff7 50%,transparent),radial-gradient(1px 1px at 90% 80%,#fff8 50%,transparent),radial-gradient(1px 1px at 25% 90%,#fff6 50%,transparent),radial-gradient(1.2px 1.2px at 60% 35%,#fff7 50%,transparent);animation:tw 6s ease-in-out infinite alternate}
+@keyframes tw{from{opacity:.35}to{opacity:1}}
+h1,h2,h3{font-family:'Cormorant Garamond',serif;font-weight:600;line-height:1.15;margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px;position:relative}
+header{padding:56px 0 22px}
+h1{font-size:clamp(2.4rem,6vw,4.4rem);letter-spacing:.01em}
+.sub{color:var(--mute);max-width:60ch;margin:12px 0 0}
+.birth{display:inline-block;margin-top:16px;padding:6px 14px;border:1px solid var(--line);border-radius:99px;font-size:.88rem;color:var(--acc)}
+.dash{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:28px;align-items:start;padding:10px 0 40px}
+@media(max-width:900px){.dash{grid-template-columns:1fr}}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:99px;padding:4px;background:var(--card);margin-bottom:12px}
+.seg button{all:unset;cursor:pointer;padding:8px 22px;border-radius:99px;font-weight:500;transition:.35s;color:var(--mute)}
+.seg button[aria-pressed=true]{background:var(--acc);color:#14102b}
+.seg button:focus-visible,.row:focus-visible,summary:focus-visible,.pl:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+svg{width:100%;height:auto;display:block;overflow:visible}
+.pl{cursor:pointer}.pl circle{fill:#15102e;stroke:var(--acc);stroke-width:1.2;transition:stroke .6s}
+.pl text{fill:var(--ink);font-size:17px;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.pl.on circle{fill:var(--acc);filter:drop-shadow(0 0 10px var(--acc))}.pl.on text{fill:#14102b}
+.pl.sn{opacity:.55}
+.axes{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:10px}
+.axes div{border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--card);font-size:.85rem}
+.axes b{color:var(--acc);font-weight:500}
+.card{border:1px solid var(--line);border-radius:18px;background:var(--card);padding:22px 24px;backdrop-filter:blur(6px)}
+#det h2{font-size:2rem;color:var(--acc)}
+#det .pos{color:var(--mute);font-size:.9rem;margin:2px 0 10px}
+#det p{margin:0}
+.tag{display:inline-block;font-size:.78rem;color:var(--mute);border:1px solid var(--line);border-radius:6px;padding:0 8px;margin-right:6px}
+.list{margin-top:16px;display:grid;gap:2px}
+.row{all:unset;cursor:pointer;display:grid;grid-template-columns:30px 1fr auto;gap:8px;padding:6px 10px;border-radius:8px;font-size:.9rem;transition:background .25s}
+.row:hover,.row.on{background:rgba(255,255,255,.07)}
+.row i{font-style:normal;color:var(--acc);font-size:1.1rem}.row span:last-child{color:var(--mute);font-size:.82rem}
+section{padding:34px 0;border-top:1px solid var(--line)}
+section>h2{font-size:clamp(1.8rem,3.4vw,2.6rem);margin-bottom:6px}
+.lead{color:var(--mute);max-width:64ch;margin:0 0 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.asp{display:grid;grid-template-columns:auto 1fr;gap:4px 14px}
+.asp b{font-family:'Cormorant Garamond',serif;font-size:1.25rem;font-weight:600}
+.asp em{font-style:normal;color:var(--mute);font-size:.82rem}
+.sq{color:var(--rose)}.tr{color:var(--teal)}
+.path{display:grid;grid-template-columns:1fr auto 1fr;gap:18px;align-items:stretch}
+@media(max-width:760px){.path{grid-template-columns:1fr}.path .go{transform:rotate(90deg);justify-self:center}}
+.go{align-self:center;font-size:2.4rem;color:var(--acc);animation:nudge 2.4s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateX(8px)}}
+@media(max-width:760px){@keyframes nudge{50%{transform:rotate(90deg) translateX(8px)}}}
+ul{margin:8px 0 0;padding-left:18px}li{margin:3px 0}
+h3{font-size:1.4rem;margin-bottom:4px}
+details{border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:var(--card);margin-bottom:8px}
+summary{cursor:pointer;font-weight:400}details p{margin:8px 0 0;color:var(--mute);font-size:.88rem}
+.note{font-size:.84rem;color:var(--mute);border-left:2px solid var(--acc);padding-left:14px;max-width:80ch}
+footer{padding:30px 0 60px;color:var(--mute);font-size:.84rem}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.all{all:unset;cursor:pointer;border:1px solid var(--line);border-radius:99px;padding:5px 16px;font-size:.85rem;color:var(--acc);margin-right:6px}
+.all:focus-visible{outline:2px solid var(--acc)}
+.doc{max-width:900px}.doc .intro{margin-bottom:18px;color:var(--mute)}.doc .intro p{margin:4px 0}.doc .intro strong{font-family:'Cormorant Garamond',serif;font-size:1.6rem;color:var(--ink)}
+details.part{padding:0;overflow:hidden}details.part>summary{padding:14px 18px;font-family:'Cormorant Garamond',serif;font-size:1.35rem;font-weight:600;color:var(--acc);list-style:none;display:flex;justify-content:space-between}
+details.part>summary::after{content:"+";transition:transform .3s}details.part[open]>summary::after{transform:rotate(45deg)}
+.body{padding:0 20px 18px}.body p{color:var(--ink);font-size:1rem;margin:8px 0}.body h2{font-size:1.5rem;margin:22px 0 4px;color:var(--ink)}.body h3{font-size:1.2rem;margin:16px 0 2px;color:var(--acc)}
+.body table{width:100%;border-collapse:collapse;margin:12px 0;font-size:.88rem;display:block;overflow-x:auto}
+.body th,.body td{text-align:left;padding:7px 12px;border-bottom:1px solid var(--line);vertical-align:top}.body th{color:var(--acc);font-weight:500;white-space:nowrap}
+.body blockquote{margin:4px 0 12px;padding-left:14px;border-left:2px solid var(--acc);color:var(--mute)}
+</style>
+</head>
+<body data-mode="natal">
+<div class="wrap">
+<header>
+<h1>Bản đồ sao<br>Natal &amp; Draconic</h1>
+<p class="sub">Chuyển giữa hai tầng bản đồ và xem từng hành tinh dịch chuyển khi Nút Bắc trở về 0° Bạch Dương.</p>
+<a class="birth" href="#full" style="text-decoration:none;margin-right:8px">Luận giải đầy đủ</a><span class="birth">30/08/1999 · 21:45 · GMT+7 · Tân Bình, TP.HCM</span>
+</header>
+
+<div class="dash">
+<div>
+<div class="seg" role="group" aria-label="Chọn bản đồ"><button id="bn" aria-pressed="true">Natal</button><button id="bd" aria-pressed="false">Draconic</button></div>
+<svg id="wheel" viewBox="0 0 600 600" role="img" aria-label="Bánh xe bản đồ sao"></svg>
+<div class="axes" id="axes"></div>
+</div>
+<div>
+<div class="card" id="det" aria-live="polite"></div>
+<div class="list" id="list"></div>
+</div>
+</div>
+
+<section><h2>Góc hợp chính</h2>
+<p class="lead">Góc hợp Draconic giữ nguyên như Natal, vì mọi kinh độ xoay cùng một góc. Đường nối trên bánh xe tương ứng với các góc này.</p>
+<div class="grid" id="asp"></div></section>
+
+<section><h2>Hành trình Nút Nam đến Nút Bắc</h2>
+<p class="lead">Nút Nam là khuôn mẫu quen thuộc, Nút Bắc là hướng phát triển.</p>
+<div class="path">
+<div class="card"><h3>Nút Nam · Bảo Bình · Nhà 11</h3><ul><li>Sống theo kỳ vọng tập thể</li><li>Muốn trở nên hữu ích</li><li>Đặt lý tưởng chung lên cao</li><li>Giữ khoảng cách cảm xúc</li><li>Muốn được chấp nhận vì sự khác biệt</li></ul></div>
+<div class="go" aria-hidden="true">➜</div>
+<div class="card"><h3>Nút Bắc · Sư Tử · Nhà 5</h3><ul><li>Dám thể hiện bản thân</li><li>Sáng tạo từ trái tim</li><li>Tự chịu trách nhiệm cho lựa chọn</li><li>Cho phép mình được vui</li><li>Xây dựng giá trị cá nhân</li></ul></div>
+</div>
+<div class="grid" style="margin-top:14px">
+<div class="card">Từ Bảo Bình đến Sư Tử: từ tập thể đến cá nhân.</div>
+<div class="card">Từ Nhà 8 đến Nhà 5: từ kiểm soát và chuyển hóa đến sáng tạo và niềm vui.</div>
+<div class="card">Từ Nhà 12 đến Nhà 1: từ thế giới nội tâm đến khả năng thể hiện bản thân.</div>
+<div class="card">Từ Nhà 9 đến Nhà 10: từ tìm kiếm tri thức đến xây dựng thành tựu.</div>
+</div>
+<p style="margin-top:18px;font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:var(--acc)">Bạn không cần phải gánh vác cả thế giới mới chứng minh được rằng mình có giá trị.</p>
+</section>
+
+<section><h2>Ba hình mẫu biểu tượng</h2>
+<p class="lead">Đây là hình mẫu để suy ngẫm, không phải danh tính tiền kiếp.</p>
+<div class="grid">
+<div class="card"><h3>Người tìm kiếm tri thức và chân lý</h3>Draconic Sao Mộc Nhân Mã và Sao Thổ Ma Kết, Nhà 9 được kích hoạt. Nghiên cứu, học hỏi, xây dựng hệ thống tri thức.</div>
+<div class="card"><h3>Người phục vụ hoặc cải cách cộng đồng</h3>Nút Nam Bảo Bình Nhà 11, Thiên Vương gần Nút Nam, Mặt Trăng Nhà 11. Gắn bó với tổ chức và lý tưởng lớn.</div>
+<div class="card"><h3>Người mang trách nhiệm với nguồn cội</h3>Draconic Diêm Vương và Chiron Cự Giải Nhà 4. Gia đình, nơi chốn, nuôi dưỡng và cảm giác thuộc về.</div>
+</div></section>
+
+<section><h2>Câu hỏi tự khám phá</h2>
+<p class="lead">Chạm vào từng câu để xem liên hệ chiêm tinh.</p>
+<div id="qs"></div></section>
+
+<section id="full"><h2>Luận giải đầy đủ</h2><p class="lead">Toàn bộ nội dung tài liệu gốc, chia theo từng phần. Chạm vào tiêu đề để mở hoặc đóng.</p><p><button class="all" id="oa">Mở tất cả</button> <button class="all" id="ca">Đóng tất cả</button></p><div class="doc"><div class="intro"><p><strong>BẢN ĐỒ SAO NATAL<br />
+&amp; DRACONIC</strong></p>
+<p>BẢNG KINH ĐỘ • CHỒNG CUNG NHÀ • LUẬN GIẢI TOÀN DIỆN • NGHIỆP QUẢ &amp; TIỀN KIẾP</p>
+<p>Thông tin trên biểu đồ được cung cấp:<br />
+30/08/1999 – 21:45 – GMT+7 – Phường 10, Quận Tân Bình, TP.HCM</p>
+<p><em>Tài liệu tổng hợp đầy đủ các bảng và nội dung luận giải đã trao đổi</em></p>
+</div>
+<details class="part" open><summary><span>LƯU Ý VỀ PHẠM VI VÀ PHƯƠNG PHÁP</span></summary><div class="body">
+<p>Tài liệu này tập hợp các bảng kinh độ, vị trí nhà và phần luận giải Natal – Draconic đã được trình bày trong cuộc trò chuyện. Nội dung được sắp xếp lại thành một tài liệu Word có cấu trúc; các luận điểm và chủ đề chính được giữ lại, không chủ ý lược bỏ.</p>
+<p>Các diễn giải về tiền kiếp, nghiệp quả, linh hồn và archetype thuộc trường phái chiêm tinh tâm linh/biểu tượng. Chúng không phải dữ kiện lịch sử, chẩn đoán tâm lý hay kết luận khoa học. Không thể xác định một người từng là ai, làm nghề gì hoặc trải qua biến cố nào chỉ từ bản đồ sao.</p>
+<p>Lưu ý kỹ thuật: các kinh độ và vị trí nhà dưới đây được ghi theo số liệu đã đọc từ ảnh và các bảng đã trao đổi. Một số đỉnh nhà trong ảnh có độ phân giải thấp; các vị trí/nhà cần được kiểm tra lại bằng phần mềm chiêm tinh với dữ liệu sinh chính xác trước khi dùng cho nghiên cứu kỹ thuật. Không tự ý hiệu chỉnh các số liệu gốc trong tài liệu này.</p>
+<h2 id="quy-ước-đọc">QUY ƯỚC ĐỌC</h2>
+<ul>
+<li><p>Natal: kinh độ hoàng đạo gốc và nhà Natal.</p></li>
+<li><p>Draconic: kinh độ sau khi trừ kinh độ Nút Bắc Natal, đưa Nút Bắc về 0° Bạch Dương.</p></li>
+<li><p>Draconic Overlay: nhà Natal mà vị trí Draconic rơi vào khi chồng hai bản đồ.</p></li>
+<li><p>℞: hành tinh nghịch hành. N: Nhà.</p></li>
+</ul>
+</div></details>
+<details class="part"><summary><span>I. BẢNG TỔNG HỢP NATAL &amp; DRACONIC</span></summary><div class="body">
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Thiên thể</strong></th>
+<th><strong>Natal – kinh độ (nhà)</strong></th>
+<th><strong>Draconic – kinh độ (nhà chồng Natal)</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>☉ Mặt Trời</td>
+<td>07°00′17″ Sư Tử (Nhà 5)</td>
+<td>24°04′21″ Song Ngư (Nhà 12)</td>
+</tr>
+<tr class="even">
+<td>☽ Mặt Trăng</td>
+<td>02°19′50″ Song Ngư (Nhà 11)</td>
+<td>19°23′54″ Thiên Bình (Nhà 7)</td>
+</tr>
+<tr class="odd">
+<td>☿ Sao Thủy ℞</td>
+<td>00°37′25″ Sư Tử (Nhà 4)</td>
+<td>17°41′29″ Song Ngư (Nhà 12)</td>
+</tr>
+<tr class="even">
+<td>♀ Sao Kim ℞</td>
+<td>06°07′27″ Xử Nữ (Nhà 6)</td>
+<td>23°11′31″ Bạch Dương (Nhà 1)</td>
+</tr>
+<tr class="odd">
+<td>♂ Sao Hỏa</td>
+<td>10°40′08″ Bọ Cạp (Nhà 8)</td>
+<td>27°44′12″ Song Tử (Nhà 3)</td>
+</tr>
+<tr class="even">
+<td>♃ Sao Mộc</td>
+<td>03°56′12″ Kim Ngưu (Nhà 1)</td>
+<td>21°00′16″ Nhân Mã (Nhà 9)</td>
+</tr>
+<tr class="odd">
+<td>♄ Sao Thổ</td>
+<td>16°22′32″ Kim Ngưu (Nhà 2)</td>
+<td>03°26′36″ Ma Kết (Nhà 9)</td>
+</tr>
+<tr class="even">
+<td>♅ Thiên Vương ℞</td>
+<td>15°08′25″ Bảo Bình (Nhà 11)</td>
+<td>02°12′29″ Thiên Bình (Nhà 6)</td>
+</tr>
+<tr class="odd">
+<td>♆ Hải Vương ℞</td>
+<td>02°51′42″ Bảo Bình (Nhà 11)</td>
+<td>19°55′46″ Xử Nữ (Nhà 6)</td>
+</tr>
+<tr class="even">
+<td>♇ Diêm Vương ℞</td>
+<td>07°50′23″ Nhân Mã (Nhà 8)</td>
+<td>24°54′27″ Cự Giải (Nhà 4)</td>
+</tr>
+<tr class="odd">
+<td>⚷ Chiron</td>
+<td>27°35′37″ Bọ Cạp (Nhà 8)</td>
+<td>14°39′41″ Cự Giải (Nhà 4)</td>
+</tr>
+<tr class="even">
+<td>☊ Nút Bắc</td>
+<td>12°55′56″ Sư Tử (Nhà 5)</td>
+<td>00°00′00″ Bạch Dương (Nhà 12)</td>
+</tr>
+<tr class="odd">
+<td>☋ Nút Nam</td>
+<td>12°55′56″ Bảo Bình (Nhà 11)</td>
+<td>00°00′00″ Thiên Bình (Nhà 6)</td>
+</tr>
+</tbody>
+</table>
+</div></details>
+<details class="part"><summary><span>II. CÁC TRỤC ASC – DSC – MC – IC</span></summary><div class="body">
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Trục</strong></th>
+<th><strong>Natal</strong></th>
+<th><strong>Draconic – chồng nhà Natal</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>ASC – Cung Mọc</td>
+<td>06°44′21″ Bạch Dương (Nhà 1)</td>
+<td>23°48′25″ Bọ Cạp (Nhà 8)</td>
+</tr>
+<tr class="even">
+<td>DSC – Cung Lặn</td>
+<td>06°44′21″ Thiên Bình (Nhà 7)</td>
+<td>23°48′25″ Kim Ngưu (Nhà 2)</td>
+</tr>
+<tr class="odd">
+<td>MC – Thiên Đỉnh</td>
+<td>05°12′46″ Ma Kết (Nhà 10)</td>
+<td>22°16′50″ Sư Tử (Nhà 5)</td>
+</tr>
+<tr class="even">
+<td>IC – Thiên Đế</td>
+<td>05°12′46″ Cự Giải (Nhà 4)</td>
+<td>22°16′50″ Bảo Bình (Nhà 11)</td>
+</tr>
+</tbody>
+</table>
+</div></details>
+<details class="part"><summary><span>III. 12 ĐỈNH NHÀ NATAL</span></summary><div class="body">
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Nhà</strong></th>
+<th><strong>Đỉnh nhà Natal</strong></th>
+<th><strong>Cung chủ</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1 – ASC</td>
+<td>06°44′21″ Bạch Dương</td>
+<td>Sao Hỏa</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>10°00′ Kim Ngưu</td>
+<td>Sao Kim</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>08°50′ Song Tử</td>
+<td>Sao Thủy</td>
+</tr>
+<tr class="even">
+<td>4 – IC</td>
+<td>05°12′46″ Cự Giải</td>
+<td>Mặt Trăng</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>02°07′ Sư Tử</td>
+<td>Mặt Trời</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>02°20′ Xử Nữ</td>
+<td>Sao Thủy</td>
+</tr>
+<tr class="odd">
+<td>7 – DSC</td>
+<td>06°44′21″ Thiên Bình</td>
+<td>Sao Kim</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>10°00′ Bọ Cạp</td>
+<td>Sao Hỏa/Diêm Vương</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>08°50′ Nhân Mã</td>
+<td>Sao Mộc</td>
+</tr>
+<tr class="even">
+<td>10 – MC</td>
+<td>05°12′46″ Ma Kết</td>
+<td>Sao Thổ</td>
+</tr>
+<tr class="odd">
+<td>11</td>
+<td>02°07′ Bảo Bình</td>
+<td>Sao Thổ/Thiên Vương</td>
+</tr>
+<tr class="even">
+<td>12</td>
+<td>02°20′ Song Ngư</td>
+<td>Sao Mộc/Hải Vương</td>
+</tr>
+</tbody>
+</table>
+<p>Ghi chú: một số đỉnh nhà không có giây trong ảnh và được ghi theo độ phút đọc được từ vòng bánh xe. ASC và MC có số liệu chi tiết ở bảng gốc.</p>
+</div></details>
+<details class="part"><summary><span>IV. 12 ĐỈNH NHÀ DRACONIC</span></summary><div class="body">
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Nhà</strong></th>
+<th><strong>Đỉnh nhà Draconic</strong></th>
+<th><strong>Cung</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1 – ASC</td>
+<td>23°48′25″</td>
+<td>Bọ Cạp</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>27°04′04″</td>
+<td>Nhân Mã</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>25°54′04″</td>
+<td>Ma Kết</td>
+</tr>
+<tr class="even">
+<td>4 – IC</td>
+<td>22°16′50″</td>
+<td>Bảo Bình</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>19°11′04″</td>
+<td>Song Ngư</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>19°24′04″</td>
+<td>Bạch Dương</td>
+</tr>
+<tr class="odd">
+<td>7 – DSC</td>
+<td>23°48′25″</td>
+<td>Kim Ngưu</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>27°04′04″</td>
+<td>Song Tử</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>25°54′04″</td>
+<td>Cự Giải</td>
+</tr>
+<tr class="even">
+<td>10 – MC</td>
+<td>22°16′50″</td>
+<td>Sư Tử</td>
+</tr>
+<tr class="odd">
+<td>11</td>
+<td>19°11′04″</td>
+<td>Xử Nữ</td>
+</tr>
+<tr class="even">
+<td>12</td>
+<td>19°24′04″</td>
+<td>Thiên Bình</td>
+</tr>
+</tbody>
+</table>
+</div></details>
+<details class="part"><summary><span>V. NGUYÊN TẮC QUY ĐỔI DRACONIC</span></summary><div class="body">
+<p>Draconic Chart được tính bằng cách lấy kinh độ của từng thiên thể Natal trừ đi kinh độ Nút Bắc Natal, sau đó chuẩn hóa về vòng hoàng đạo 360°.</p>
+<p>Công thức: Draconic Longitude = Natal Longitude − North Node Longitude (chuẩn hóa về 0°–360°).</p>
+<p>Trong dữ liệu này, Nút Bắc Natal ở 12°55′56″ Sư Tử; sau quy đổi, Nút Bắc Draconic nằm tại 0°00′00″ Bạch Dương.</p>
+<p>Các góc hợp giữa các hành tinh Draconic được giữ nguyên như Natal vì toàn bộ kinh độ được xoay cùng một góc. Cung hoàng đạo thay đổi; nhà trong bảng chồng cung nhà là nhà Natal được kích hoạt bởi vị trí Draconic.</p>
+</div></details>
+<details class="part"><summary><span>VI. LUẬN GIẢI NATAL CHART</span></summary><div class="body">
+<h2 id="tổng-quan-cấu-trúc-tính-cách">1. Tổng quan cấu trúc tính cách</h2>
+<p>Bốn trụ cột được sử dụng trong phần luận giải: Mặt Trời Sư Tử Nhà 5; Mặt Trăng Song Ngư Nhà 11; Cung Mọc Bạch Dương; Thiên Đỉnh Ma Kết.</p>
+<ul>
+<li><p>Bên ngoài – Bạch Dương: chủ động, nhanh, thích tự quyết.</p></li>
+<li><p>Bản ngã – Sư Tử: muốn tạo dấu ấn, được công nhận và có vị trí riêng.</p></li>
+<li><p>Nội tâm – Song Ngư: nhạy cảm, giàu tưởng tượng, dễ đồng cảm.</p></li>
+<li><p>Định hướng sự nghiệp – Ma Kết: muốn xây dựng thành tựu có giá trị và được công nhận bằng năng lực.</p></li>
+</ul>
+<p>Mâu thuẫn cốt lõi được diễn giải: muốn được nhìn thấy, nhưng không phải lúc nào cũng muốn người khác nhìn thấu mình.</p>
+<h2 id="cung-mọc-bạch-dương-nhà-1">2. Cung Mọc Bạch Dương – Nhà 1</h2>
+<p>ASC Bạch Dương 06°44′21″ cho thấy cách tiếp cận cuộc sống mang tính chủ động và trực diện. Các biểu hiện có thể gồm không thích bị kiểm soát quá nhiều; muốn tự quyết định hướng đi; có tinh thần cạnh tranh và mong muốn chứng minh năng lực; khi có mục tiêu thường muốn hành động ngay; không thích cảm giác bị xem nhẹ.</p>
+<p>Chủ tinh Cung Mọc là Sao Hỏa ở Bọ Cạp, Nhà 8. Vì vậy, bên dưới vẻ ngoài chủ động có thể là khuynh hướng quan sát, tính toán, phân tích động cơ và không dễ tiết lộ toàn bộ suy nghĩ. Bạch Dương tạo vẻ ngoài mạnh mẽ; Bọ Cạp tạo chiều sâu và sự kín đáo bên trong.</p>
+<p>Bài học biểu tượng: từ người luôn phải chiến đấu để chứng minh bản thân trở thành người biết lựa chọn trận chiến nào thực sự đáng tham gia.</p>
+<h2 id="mặt-trời-sư-tử-nhà-5">3. Mặt Trời Sư Tử – Nhà 5</h2>
+<p>Mặt Trời 07°00′17″ Sư Tử, Nhà 5. Nhà 5 liên quan đến sáng tạo, nghệ thuật, thể hiện cá nhân, tình yêu, niềm vui sống và mong muốn được ghi nhận. Mặt Trời ở Sư Tử được xem là đắc địa vì ở cung do chính nó cai quản.</p>
+<p>Bạn có thể có nhu cầu tạo ra thứ gì đó mang dấu ấn cá nhân. Trong công việc, vị trí này thường được diễn giải qua khả năng lãnh đạo sáng tạo, truyền cảm hứng, xây dựng thương hiệu/hình ảnh, mong muốn được ghi nhận và phát huy khi có quyền tự chủ.</p>
+<p>Mặt bóng: đặt giá trị bản thân quá nhiều vào sự công nhận. Bài học: sáng tạo vì thực sự tin vào giá trị điều mình làm, không chỉ để được công nhận.</p>
+<h2 id="mặt-trăng-song-ngư-nhà-11">4. Mặt Trăng Song Ngư – Nhà 11</h2>
+<p>Mặt Trăng 02°19′50″ Song Ngư, Nhà 11. Mặt Trăng Song Ngư thường được liên hệ với nhạy cảm, trực giác, trí tưởng tượng và đồng cảm. Nhà 11 liên quan bạn bè, cộng đồng, người cùng lý tưởng, mạng lưới xã hội và ước mơ dài hạn.</p>
+<p>Có thể quan tâm sâu đến môi trường tập thể và cảm giác thuộc về. Một môi trường thiếu đồng cảm hoặc không cùng hệ giá trị có thể làm giảm động lực. Mặt Trời Sư Tử muốn được công nhận, trong khi Mặt Trăng Song Ngư dễ bị tổn thương bởi cách người khác đối xử.</p>
+<p>Bài học cảm xúc: phân biệt đồng cảm với người khác và chịu trách nhiệm cho cảm xúc của họ.</p>
+<h2 id="sao-thủy-sư-tử-nghịch-hành-nhà-4">5. Sao Thủy Sư Tử nghịch hành – Nhà 4</h2>
+<p>Sao Thủy 00°37′25″ Sư Tử ℞, Nhà 4. Sao Thủy liên quan tư duy, giao tiếp, học tập và xử lý thông tin. Ở Sư Tử, tư duy có thể sáng tạo, có quan điểm riêng và thích diễn đạt ý tưởng lớn. Nghịch hành thường được diễn giải là khuynh hướng hướng nội trong quá trình xử lý suy nghĩ.</p>
+<p>Ở Nhà 4, có thể suy nghĩ nhiều về gia đình và quá khứ, giữ lại điều chưa nói, tự phân tích lại quyết định, muốn xây dựng nền tảng sống theo quan điểm riêng và nhạy cảm với nhận xét từ người thân. Nhiều ý tưởng có thể hình thành từ suy nghĩ riêng tư và trải nghiệm cá nhân.</p>
+<h2 id="sao-kim-xử-nữ-nghịch-hành-nhà-6">6. Sao Kim Xử Nữ nghịch hành – Nhà 6</h2>
+<p>Sao Kim 06°07′27″ Xử Nữ ℞, Nhà 6. Sao Kim đại diện tình yêu, sự hấp dẫn, giá trị và cách xây dựng quan hệ. Ở Xử Nữ, tình yêu thường được biểu hiện qua hành động thực tế hơn lời nói hoa mỹ.</p>
+<ul>
+<li><p>Quan tâm đến những chi tiết nhỏ.</p></li>
+<li><p>Thể hiện tình cảm bằng việc chăm sóc.</p></li>
+<li><p>Đặt tiêu chuẩn tương đối cao trong tình yêu.</p></li>
+<li><p>Chú ý đến sự ổn định và trách nhiệm.</p></li>
+<li><p>Dễ phân tích quá nhiều về hành vi của người mình thích.</p></li>
+</ul>
+<p>Nghịch hành làm nổi bật chủ đề tự đánh giá giá trị bản thân và nhìn lại trải nghiệm tình cảm. Nhà 6 nhấn mạnh sự đồng hành trong đời sống hằng ngày, cách hai người hỗ trợ nhau trong công việc và trách nhiệm. Bài học: đừng biến tình yêu thành danh sách tiêu chuẩn phải đạt.</p>
+<h2 id="sao-hỏa-bọ-cạp-nhà-8">7. Sao Hỏa Bọ Cạp – Nhà 8</h2>
+<p>Sao Hỏa 10°40′08″ Bọ Cạp, Nhà 8. Sao Hỏa ở Bọ Cạp thường được xem là vị trí có sức mạnh hành động, kiên trì và khả năng tập trung. Nhà 8 liên quan chuyển hóa, khủng hoảng/bước ngoặt, tài chính chung, sự thân mật và vấn đề tâm lý sâu kín.</p>
+<p>Có thể không dễ bỏ cuộc khi đã quyết định; khó buông bỏ trải nghiệm gây tổn thương; cần sự tin tưởng và chiều sâu trong quan hệ. Nhà 8 nhấn mạnh quyền kiểm soát và ranh giới cá nhân. Bài học: sức mạnh không nằm ở kiểm soát mọi thứ mà ở khả năng giữ vững bản thân khi không thể kiểm soát hoàn cảnh.</p>
+<h2 id="sao-mộc-kim-ngưu-nhà-1-và-sao-thổ-kim-ngưu-nhà-2">8. Sao Mộc Kim Ngưu – Nhà 1 và Sao Thổ Kim Ngưu – Nhà 2</h2>
+<p>Sao Mộc 03°56′12″ Kim Ngưu Nhà 1: phát triển qua ổn định; đề cao giá trị vật chất và tính thực tế; có thể tạo thiện cảm qua sự điềm tĩnh; muốn xây dựng cuộc sống có chất lượng.</p>
+<p>Sao Thổ 16°22′32″ Kim Ngưu Nhà 2: quan tâm an toàn tài chính; cần học quản lý nguồn lực; có thể lo lắng về thiếu ổn định; có thể nhìn thành tựu vật chất như thước đo năng lực. Sao Thổ Nhà 2 không đồng nghĩa nghèo khó; thường được đọc như bài học quản trị tài nguyên, kiên nhẫn và xây nền tảng tài chính bền vững. Cần phân biệt giá trị bản thân với số tiền sở hữu.</p>
+<h2 id="thiên-vương-và-hải-vương-bảo-bình-nhà-11">9. Thiên Vương và Hải Vương Bảo Bình – Nhà 11</h2>
+<p>Thiên Vương Bảo Bình Nhà 11 nhấn mạnh tư duy độc lập, đổi mới và không thích khuôn mẫu cũ. Hải Vương Bảo Bình Nhà 11 liên quan lý tưởng hóa cộng đồng, mong muốn tạo giá trị cho tập thể. Có thể quan tâm công nghệ, mô hình xã hội mới và ý tưởng đổi mới. Cần tránh lý tưởng hóa tập thể hoặc đặt quá nhiều kỳ vọng vào người mình tin tưởng.</p>
+<h2 id="diêm-vương-nhân-mã-nhà-8-và-chiron-bọ-cạp-nhà-8">10. Diêm Vương Nhân Mã – Nhà 8 và Chiron Bọ Cạp – Nhà 8</h2>
+<p>Nhà 8 có Sao Hỏa, Diêm Vương và Chiron. Diêm Vương Nhà 8 thường được diễn giải qua thay đổi sâu sắc về niềm tin, kiểm soát, thân mật và liên kết tài chính. Chiron Nhà 8 có thể tượng trưng cho tổn thương liên quan niềm tin, an toàn trong quan hệ hoặc nỗi sợ bị phản bội. Đây là chủ đề tự quan sát, không phải dự báo chắc chắn biến cố.</p>
+</div></details>
+<details class="part"><summary><span>VII. CÁC GÓC HỢP NATAL</span></summary><div class="body">
+<p>Các góc hợp được tính gần đúng từ kinh độ đọc trên ảnh; sai số (orb) được làm tròn.</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Góc hợp</strong></th>
+<th><strong>Các vị trí</strong></th>
+<th><strong>Orb gần đúng</strong></th>
+<th><strong>Chủ đề diễn giải</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Mặt Trời vuông Sao Hỏa</td>
+<td>Mặt Trời 07° Sư Tử – Sao Hỏa 10° Bọ Cạp</td>
+<td>3°40′</td>
+<td>Bản ngã và động lực; ý chí mạnh, cạnh tranh, phản ứng với kiểm soát.</td>
+</tr>
+<tr class="even">
+<td>Mặt Trời đối đỉnh Hải Vương</td>
+<td>Mặt Trời 07° Sư Tử – Hải Vương 02° Bảo Bình</td>
+<td>4°08′</td>
+<td>Bản sắc và lý tưởng; sáng tạo, nhạy cảm, cần phân biệt cảm nhận với sự thật.</td>
+</tr>
+<tr class="odd">
+<td>Mặt Trời tam hợp Diêm Vương</td>
+<td>Mặt Trời 07° Sư Tử – Diêm Vương 07° Nhân Mã</td>
+<td>0°50′</td>
+<td>Khả năng chuyển hóa, quyết tâm, tìm nguyên nhân gốc rễ.</td>
+</tr>
+<tr class="even">
+<td>Mặt Trăng đối đỉnh Sao Kim</td>
+<td>Mặt Trăng 02° Song Ngư – Sao Kim 06° Xử Nữ</td>
+<td>3°47′</td>
+<td>Nhu cầu cảm xúc và cách thể hiện tình yêu; cần nói rõ nhu cầu.</td>
+</tr>
+<tr class="odd">
+<td>Sao Kim vuông Diêm Vương</td>
+<td>Sao Kim 06° Xử Nữ – Diêm Vương 07° Nhân Mã</td>
+<td>1°43′</td>
+<td>Tình cảm mãnh liệt, gắn bó, ranh giới và quyền kiểm soát.</td>
+</tr>
+<tr class="even">
+<td>Sao Hỏa đối đỉnh Sao Thổ</td>
+<td>Sao Hỏa 10° Bọ Cạp – Sao Thổ 16° Kim Ngưu</td>
+<td>5°43′</td>
+<td>Hành động và kiềm chế; sức bền, trách nhiệm, tránh tự trừng phạt.</td>
+</tr>
+<tr class="odd">
+<td>Sao Thổ vuông Thiên Vương</td>
+<td>Sao Thổ 16° Kim Ngưu – Thiên Vương 15° Bảo Bình</td>
+<td>1°14′</td>
+<td>Ổn định và đổi mới; cải tiến hệ thống mà không phá bỏ mọi thứ.</td>
+</tr>
+<tr class="even">
+<td>Sao Mộc vuông Hải Vương</td>
+<td>Sao Mộc 03° Kim Ngưu – Hải Vương 02° Bảo Bình</td>
+<td>1°04′</td>
+<td>Niềm tin và lý tưởng; cần kế hoạch, dữ liệu và giới hạn.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="các-góc-hợp-liên-quan-nút-bắc">Các góc hợp liên quan Nút Bắc</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Góc hợp</strong></th>
+<th><strong>Orb gần đúng</strong></th>
+<th><strong>Chủ đề</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Nút Bắc đồng cung Mặt Trời</td>
+<td>5°56′</td>
+<td>Bản sắc và hướng phát triển.</td>
+</tr>
+<tr class="even">
+<td>Nút Bắc vuông Sao Hỏa</td>
+<td>2°15′</td>
+<td>Ý chí và hành động.</td>
+</tr>
+<tr class="odd">
+<td>Nút Bắc vuông Sao Thổ</td>
+<td>3°26′</td>
+<td>Trách nhiệm và giới hạn.</td>
+</tr>
+<tr class="even">
+<td>Nút Bắc đối đỉnh Thiên Vương</td>
+<td>2°13′</td>
+<td>Tự do và sự khác biệt.</td>
+</tr>
+</tbody>
+</table>
+<p>Nút Bắc nằm ở Sư Tử Nhà 5 và được Mặt Trời cai quản; Mặt Trời nằm ngay cung/nhà tương ứng. Theo biểu tượng chiêm tinh, con đường phát triển liên quan bản sắc cá nhân, sáng tạo và dám thể hiện mình.</p>
+</div></details>
+<details class="part"><summary><span>VIII. CHIÊM TINH NGHIỆP QUẢ – CÁC CHỦ ĐỀ TIỀN KIẾP</span></summary><div class="body">
+<p>Trong Karmic Astrology, các điểm thường được khảo sát gồm Nút Nam, Nút Bắc, Sao Thổ, Sao Diêm Vương, Nhà 4, Nhà 8, Nhà 12, Chiron, Draconic Chart và các góc hợp với trục Nút Mặt Trăng. Đây là diễn giải biểu tượng, không xác định sự kiện tiền kiếp có thật.</p>
+<h2 id="nút-nam-bảo-bình-nhà-11">1. Nút Nam Bảo Bình – Nhà 11</h2>
+<p>Nút Bắc Sư Tử 12°55′56″ Nhà 5 nên Nút Nam đối diện ở 12°55′56″ Bảo Bình Nhà 11. Trong chiêm tinh nghiệp quả, Nút Nam được xem như biểu tượng của khuôn mẫu quen thuộc, cách phản ứng cũ và năng lực đã phát triển.</p>
+<p>Nút Nam Bảo Bình Nhà 11 có thể gợi mở hình ảnh người quen đặt tập thể lên trên cá nhân.</p>
+<h3 id="các-archetype-có-thể-liên-tưởng">Các archetype có thể liên tưởng</h3>
+<ul>
+<li><p>Người phục vụ cộng đồng: hoạt động xã hội, làm việc trong tổ chức, hỗ trợ cộng đồng, xây dựng mạng lưới hoặc đóng góp cho lý tưởng chung.</p></li>
+<li><p>Người quan sát và cải cách: quan sát bất công, phân tích hệ thống, đưa ý tưởng cải cách, không thích quy tắc thiếu hợp lý, có tư duy khác biệt.</p></li>
+<li><p>Người đứng ngoài tập thể: muốn kết nối nhưng không muốn đánh mất độc lập; có thể cảm thấy khác biệt.</p></li>
+</ul>
+<h3 id="mặt-bóng-của-nút-nam-bảo-bình">Mặt bóng của Nút Nam Bảo Bình</h3>
+<ul>
+<li><p>Quá phụ thuộc vào sự công nhận của tập thể.</p></li>
+<li><p>Đánh giá bản thân qua vị trí trong tổ chức.</p></li>
+<li><p>Che giấu cảm xúc để giữ vẻ lý trí.</p></li>
+<li><p>Đặt lý tưởng chung cao hơn nhu cầu cá nhân.</p></li>
+<li><p>Khó cho phép mình yếu đuối.</p></li>
+</ul>
+<p>Giả thuyết biểu tượng: một người quen với vai trò trong cộng đồng nhưng cần học cách sống theo tiếng nói riêng. Không thể kết luận nghề nghiệp hay địa vị tiền kiếp cụ thể.</p>
+<h2 id="nút-bắc-sư-tử-nhà-5">2. Nút Bắc Sư Tử – Nhà 5</h2>
+<p>Nút Bắc Sư Tử Nhà 5 được diễn giải là hướng phát triển từ việc sống theo tập thể sang dám sống với bản sắc cá nhân. Nút Nam Bảo Bình thường đặt câu hỏi mình đóng góp gì cho tập thể, có phù hợp hệ thống không, có được cộng đồng chấp nhận không. Nút Bắc Sư Tử đặt câu hỏi mình thực sự muốn gì, có dám sáng tạo, thể hiện cá tính và tự hào về mình không.</p>
+<p>Nhà 5 nhấn mạnh sáng tạo, tình yêu, niềm vui, trẻ em/khả năng nuôi dưỡng và lãnh đạo bằng trái tim. Bài học: không phải lúc nào cũng cần hy sinh bản thân để chứng minh mình có ích; không cần tập thể đồng thuận trước khi đưa ra lựa chọn.</p>
+<h2 id="nút-nam-gần-thiên-vương-bảo-bình-nhà-11">3. Nút Nam gần Thiên Vương – Bảo Bình Nhà 11</h2>
+<p>Nút Nam Bảo Bình 12°55′56″ đối đỉnh Thiên Vương Bảo Bình 15°08′25″ theo trục nút, sai số khoảng 2°13′. Thiên Vương là chủ tinh hiện đại của Bảo Bình. Sự kết hợp làm nổi bật tự do, khác biệt, đổi mới, phá khuôn mẫu, cảm giác không thuộc về và thay đổi trong môi trường xã hội.</p>
+<p>Giả thuyết biểu tượng: đồng nhất bản thân với vai trò người khác biệt, cải cách hoặc đứng ngoài hệ thống. Hướng phát triển là xây dựng bản sắc ổn định bên trong sự khác biệt.</p>
+<h2 id="nút-và-sao-thổ-trách-nhiệm">4. Nút và Sao Thổ – trách nhiệm</h2>
+<p>Sao Thổ Kim Ngưu Nhà 2 vuông trục Nút Mặt Trăng. Sao Thổ thường tượng trưng trách nhiệm, giới hạn, kỷ luật và bài học dài hạn. Có thể gợi mở nỗi sợ thiếu an toàn, cảm giác phải gánh trách nhiệm, khó từ bỏ cấu trúc quen thuộc, đánh giá bản thân qua thành quả vật chất và cảm giác phải chứng minh độ đáng tin cậy.</p>
+<p>Câu hỏi suy ngẫm: Bạn đang lựa chọn điều mình thực sự muốn hay điều khiến mình cảm thấy an toàn nhất?</p>
+<h2 id="nhà-8-chuyển-hóa-sâu-sắc">5. Nhà 8 – chuyển hóa sâu sắc</h2>
+<p>Nhà 8 Natal có Sao Hỏa Bọ Cạp, Diêm Vương Nhân Mã và Chiron Bọ Cạp. Nhà 8 thường được dùng để nghiên cứu quyền lực, sự phụ thuộc, niềm tin, tài sản chung, thân mật, mất mát và chuyển hóa.</p>
+<ul>
+<li><p>Sao Hỏa Bọ Cạp Nhà 8: ý chí sinh tồn và nhu cầu kiểm soát những điều quan trọng.</p></li>
+<li><p>Diêm Vương Nhân Mã Nhà 8: chuyển hóa thông qua niềm tin, triết lý và trải nghiệm làm thay đổi thế giới quan.</p></li>
+<li><p>Chiron Bọ Cạp Nhà 8: học cách đối diện tổn thương, bất an và xây dựng niềm tin.</p></li>
+</ul>
+<p>Giả thuyết archetype: người từng trải qua tình huống mà quyền lực, niềm tin và sự sống còn đóng vai trò quan trọng. Không đủ dữ liệu để kết luận là chiến binh, người cai trị hay nạn nhân. Điều có thể nghiên cứu hiện tại là mối quan hệ với kiểm soát, tin tưởng và buông bỏ.</p>
+<h2 id="nhà-12-vô-thức-và-điều-chưa-gọi-tên">6. Nhà 12 – vô thức và điều chưa gọi tên</h2>
+<p>Nhà 12 Natal bắt đầu ở Song Ngư 02°20′. Chủ tinh truyền thống là Sao Mộc, hiện đại là Hải Vương; Sao Mộc ở Kim Ngưu Nhà 1, Hải Vương ở Bảo Bình Nhà 11. Điều này gợi mở liên hệ giữa đời sống vô thức và bản sắc; trải nghiệm cá nhân và cộng đồng; lý tưởng tinh thần và cuộc sống thực tế.</p>
+<p>Draconic Mặt Trời và Sao Thủy cùng rơi vào Nhà 12 Natal khi chồng hai bản đồ, làm nổi bật nhu cầu tự quan sát, suy ngẫm và khám phá nội tâm. Nhà 12 không chứng minh ký ức tiền kiếp, năng lực ngoại cảm hay khả năng nhìn thấy kiếp trước.</p>
+</div></details>
+<details class="part"><summary><span>IX. DRACONIC CHART – LUẬN GIẢI TẦNG BIỂU TƯỢNG</span></summary><div class="body">
+<p>Draconic được tạo ra bằng cách đưa Nút Bắc về 0° Bạch Dương rồi xoay toàn bộ kinh độ hành tinh và đỉnh nhà theo cùng góc. Góc hợp giữa các hành tinh Draconic vẫn giữ nguyên như Natal; cung hoàng đạo thay đổi. Khi chồng lên nhà Natal, có thể khảo sát những lĩnh vực đời sống mà các biểu tượng Draconic được cho là kích hoạt.</p>
+<h2 id="mặt-trời-song-ngư-nhà-12-natal">1. Mặt Trời Song Ngư – Nhà 12 Natal</h2>
+<p>Draconic Sun Song Ngư gợi mở lòng trắc ẩn, trực giác, sự cảm thông và tìm kiếm ý nghĩa. Khi rơi vào Nhà 12 Natal, chủ đề nội tâm được nhấn mạnh: muốn hiểu điều nằm sau bề mặt; tìm ý nghĩa trải nghiệm; cần không gian riêng; quan tâm giá trị vượt lợi ích cá nhân; có thể quan tâm tâm lý, triết học, tâm linh hoặc nhân văn.</p>
+<p>Trong cách đọc nghiệp quả, có thể nghiên cứu archetype người hướng nội, phục vụ, chữa lành hoặc tìm kiếm ý nghĩa: người nghiên cứu tri thức tinh thần, làm hậu trường, chăm sóc/hỗ trợ người khác. Không thể chọn một nghề tiền kiếp làm kết luận. Bài học: quan tâm người khác mà không đánh mất bản thân.</p>
+<h2 id="mặt-trăng-thiên-bình-nhà-7-natal">2. Mặt Trăng Thiên Bình – Nhà 7 Natal</h2>
+<p>Draconic Moon Thiên Bình mang biểu tượng cân bằng, hài hòa, công bằng và nhu cầu kết nối. Ở Nhà 7 Natal, chủ đề quan hệ nổi bật: cần sự tôn trọng hai chiều, giao tiếp, công bằng trong tình cảm, được lắng nghe và cùng giải quyết xung đột.</p>
+<p>Trong Karmic Astrology, có thể diễn giải các mối quan hệ có ý nghĩa lớn đối với phát triển cá nhân. Không thể kết luận đã từng kết hôn với ai trong tiền kiếp hoặc người yêu hiện tại là người quen từ kiếp trước.</p>
+<h2 id="sao-thủy-song-ngư-nhà-12-natal">3. Sao Thủy Song Ngư – Nhà 12 Natal</h2>
+<p>Sao Thủy Draconic Song Ngư thường được diễn giải qua tư duy bằng hình ảnh/cảm xúc, trí tưởng tượng, liên tưởng, nhạy cảm với ngôn ngữ và sắc thái. Nhà 12 làm nổi bật thế giới suy nghĩ bên trong: cần thời gian một mình, tìm hiểu tâm lý, phân tích động cơ ẩn, quan sát nhiều hơn nói, tìm ý nghĩa trong trải nghiệm. Bài học: chuyển cảm nhận thành nhận thức rõ ràng, tránh bị cuốn vào suy đoán.</p>
+<h2 id="sao-kim-bạch-dương-nhà-1-natal">4. Sao Kim Bạch Dương – Nhà 1 Natal</h2>
+<p>Sao Kim Draconic Bạch Dương tượng trưng tình cảm chủ động, hấp dẫn tự nhiên và mong muốn tự do lựa chọn. Nhà 1 Natal liên quan bản sắc, hình ảnh và cách thể hiện. Có thể cần được yêu vì chính con người mình, không muốn đánh mất cá tính, muốn chủ động lựa chọn và cần quan hệ tôn trọng độc lập.</p>
+<p>Natal Venus Xử Nữ cẩn trọng, phân tích, quan sát; Draconic Venus Bạch Dương chủ động, trực tiếp, muốn trải nghiệm. Đây là đối lập giữa tình yêu cần chắc chắn và tình yêu cần tự do/nhiệt huyết. Bài học: không quá khắt khe với bản thân, nhưng không đồng nhất cảm xúc mãnh liệt với phù hợp lâu dài.</p>
+<h2 id="sao-hỏa-song-tử-nhà-3-natal">5. Sao Hỏa Song Tử – Nhà 3 Natal</h2>
+<p>Sao Hỏa Draconic Song Tử biểu tượng động lực hành động qua trí tuệ, ngôn ngữ và thông tin. Nhà 3 Natal nhấn mạnh học hỏi, tranh luận, truyền đạt, tò mò và nhiều ý tưởng. Natal Mars Bọ Cạp Nhà 8 thiên về chiều sâu/tập trung; kết hợp có thể tạo tư duy đào sâu và khám phá nhiều hướng. Mặt trái là phân tán hoặc tranh luận quá mạnh. Bài học: dùng phân tích để truyền đạt.</p>
+<h2 id="sao-mộc-nhân-mã-nhà-9-natal">6. Sao Mộc Nhân Mã – Nhà 9 Natal</h2>
+<p>Sao Mộc cai quản Nhân Mã; kết hợp này nhấn mạnh triết học, giáo dục, văn hóa, du lịch/khám phá, niềm tin và chân lý. Khi ở Nhà 9 Natal, các chủ đề được nhấn mạnh: nhu cầu mở rộng thế giới quan, hiểu vì sao điều gì đúng/sai, học tập nâng cao, nghiên cứu, giảng dạy và chia sẻ tri thức.</p>
+<p>Archetype để suy ngẫm: học giả, người giảng dạy, người truyền bá tri thức, người du hành, người nghiên cứu triết học/tôn giáo, người tìm kiếm chân lý. Đây là hình mẫu biểu tượng, không phải danh tính tiền kiếp.</p>
+<h2 id="sao-thổ-ma-kết-nhà-9-natal">7. Sao Thổ Ma Kết – Nhà 9 Natal</h2>
+<p>Sao Thổ ở Ma Kết mạnh về nguyên tắc, trách nhiệm và cấu trúc. Trong Draconic, nó tượng trưng kỷ luật tư duy, trách nhiệm với niềm tin, xây dựng hệ thống giá trị, kiên trì theo đuổi tri thức và kiểm chứng điều mình tin. Ở Nhà 9 Natal, phát triển gắn với học vấn, trải nghiệm và tư duy hệ thống.</p>
+<p>Sao Mộc Nhân Mã muốn mở rộng; Sao Thổ Ma Kết muốn kiểm chứng và xây nền tảng. Một bên khám phá, một bên hệ thống hóa. Hướng phát triển là biến tri thức thành năng lực thực tế.</p>
+<h2 id="thiên-vương-thiên-bình-nhà-6-natal">8. Thiên Vương Thiên Bình – Nhà 6 Natal</h2>
+<p>Biểu tượng đổi mới trong tổ chức cuộc sống và làm việc: tìm môi trường công bằng, quy trình linh hoạt, hợp tác bình đẳng, phương pháp mới và cách tổ chức không quá cứng nhắc. Bài học: cân bằng tự do cá nhân với trách nhiệm tập thể.</p>
+<h2 id="hải-vương-xử-nữ-nhà-6-natal">9. Hải Vương Xử Nữ – Nhà 6 Natal</h2>
+<p>Sự kết hợp giữa lý tưởng và tính thực tế. Có thể biểu thị mong muốn tạo ra công việc có ý nghĩa, hữu ích và đem giá trị cho người khác. Cần tránh cầu toàn hoặc đợi mọi thứ hoàn hảo mới bắt đầu.</p>
+<h2 id="diêm-vương-cự-giải-nhà-4-natal">10. Diêm Vương Cự Giải – Nhà 4 Natal</h2>
+<p>Diêm Vương Draconic Cự Giải Nhà 4 Natal nhấn mạnh chuyển hóa liên quan gia đình, cảm giác thuộc về, nền tảng cảm xúc, nhu cầu được bảo vệ và an toàn nội tâm. Câu hỏi: đang xây dựng cuộc sống theo mong muốn thực sự hay cố đáp ứng kỳ vọng hình thành từ gia đình? Không thể suy ra đã mất gia đình, di cư hay trải qua chiến tranh.</p>
+<h2 id="chiron-cự-giải-nhà-4-natal">11. Chiron Cự Giải – Nhà 4 Natal</h2>
+<p>Chiron thường là biểu tượng của tổn thương và chữa lành. Ở Cự Giải/Nhà 4, chủ đề liên quan an toàn, thuộc về, gia đình, nhu cầu được yêu thương và tự tạo nơi chốn bình yên. Không mặc định có tổn thương gia đình; nên nhận diện niềm tin từ quá khứ có thể ảnh hưởng hiện tại.</p>
+</div></details>
+<details class="part"><summary><span>X. CÁC TRỤC LỚN KHI CHỒNG HAI BẢN ĐỒ</span></summary><div class="body">
+<h2 id="trục-nhà-1-nhà-7-bản-thân-và-quan-hệ">1. Trục Nhà 1 – Nhà 7: Bản thân và quan hệ</h2>
+<p>Natal ASC Bạch Dương – DSC Thiên Bình; Draconic ASC Bọ Cạp – DSC Kim Ngưu khi chồng nhà Natal. Natal cho thấy xu hướng độc lập, chủ động và tự quyết; Draconic nhấn mạnh chiều sâu, tin tưởng và ổn định. Bài học biểu tượng: cần quan hệ đủ an toàn để sống đúng cá tính, nhưng không để độc lập trở thành rào cản gắn kết.</p>
+<h2 id="trục-nhà-4-nhà-10-gia-đình-và-sự-nghiệp">2. Trục Nhà 4 – Nhà 10: Gia đình và sự nghiệp</h2>
+<p>Natal IC Cự Giải – MC Ma Kết; Draconic IC Bảo Bình – MC Sư Tử. Natal MC Ma Kết gắn với trách nhiệm, cấu trúc, thành tựu và vị trí xã hội. Draconic MC Sư Tử biểu tượng nhu cầu tạo dấu ấn cá nhân và thể hiện năng lực lãnh đạo. Sự nghiệp không chỉ là địa vị/vật chất mà còn là nhu cầu thể hiện bản sắc. Draconic IC Bảo Bình gợi ý nền tảng sống độc lập với khuôn mẫu.</p>
+<h2 id="trục-nhà-5-nhà-11-cá-nhân-và-cộng-đồng">3. Trục Nhà 5 – Nhà 11: Cá nhân và cộng đồng</h2>
+<p>Natal có Mặt Trời Nhà 5; Mặt Trăng, Thiên Vương và Hải Vương Nhà 11. Draconic Mặt Trời Song Ngư chồng vào Nhà 12 Natal. Natal nhấn mạnh cân bằng giữa thể hiện cá nhân và thuộc về tập thể. Mặt Trời Nhà 5 muốn tạo dấu ấn; Mặt Trăng Nhà 11 cần đồng cảm/kết nối. Mâu thuẫn có thể là vừa muốn nổi bật vừa muốn có cộng đồng thực sự thấu hiểu.</p>
+</div></details>
+<details class="part"><summary><span>XI. LUẬN GIẢI 12 NHÀ NATAL</span></summary><div class="body">
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Nhà</strong></th>
+<th><strong>Cung đỉnh</strong></th>
+<th><strong>Chủ tinh</strong></th>
+<th><strong>Vị trí chủ tinh</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1 – Bản thân</td>
+<td>Bạch Dương</td>
+<td>Sao Hỏa</td>
+<td>Nhà 8</td>
+</tr>
+<tr class="even">
+<td>2 – Tài chính</td>
+<td>Kim Ngưu</td>
+<td>Sao Kim</td>
+<td>Nhà 6</td>
+</tr>
+<tr class="odd">
+<td>3 – Giao tiếp</td>
+<td>Song Tử</td>
+<td>Sao Thủy</td>
+<td>Nhà 4</td>
+</tr>
+<tr class="even">
+<td>4 – Gia đình</td>
+<td>Cự Giải</td>
+<td>Mặt Trăng</td>
+<td>Nhà 11</td>
+</tr>
+<tr class="odd">
+<td>5 – Sáng tạo</td>
+<td>Sư Tử</td>
+<td>Mặt Trời</td>
+<td>Nhà 5</td>
+</tr>
+<tr class="even">
+<td>6 – Công việc</td>
+<td>Xử Nữ</td>
+<td>Sao Thủy</td>
+<td>Nhà 4</td>
+</tr>
+<tr class="odd">
+<td>7 – Hôn nhân</td>
+<td>Thiên Bình</td>
+<td>Sao Kim</td>
+<td>Nhà 6</td>
+</tr>
+<tr class="even">
+<td>8 – Chuyển hóa</td>
+<td>Bọ Cạp</td>
+<td>Sao Hỏa</td>
+<td>Nhà 8</td>
+</tr>
+<tr class="odd">
+<td>9 – Tri thức</td>
+<td>Nhân Mã</td>
+<td>Sao Mộc</td>
+<td>Nhà 1</td>
+</tr>
+<tr class="even">
+<td>10 – Sự nghiệp</td>
+<td>Ma Kết</td>
+<td>Sao Thổ</td>
+<td>Nhà 2</td>
+</tr>
+<tr class="odd">
+<td>11 – Cộng đồng</td>
+<td>Bảo Bình</td>
+<td>Sao Thổ/Thiên Vương</td>
+<td>Nhà 2/11</td>
+</tr>
+<tr class="even">
+<td>12 – Vô thức</td>
+<td>Song Ngư</td>
+<td>Sao Mộc/Hải Vương</td>
+<td>Nhà 1/11</td>
+</tr>
+</tbody>
+</table>
+<h2 id="diễn-giải-12-nhà">Diễn giải 12 nhà</h2>
+<h3 id="nhà-1-bản-thân">Nhà 1 – Bản thân</h3>
+<p>Bạch Dương, chủ tinh Sao Hỏa Nhà 8. Phát triển qua trải nghiệm khiến bản thân trưởng thành, thay đổi và tự chịu trách nhiệm. Bản sắc được xây qua cách đối diện khó khăn.</p>
+<h3 id="nhà-2-tài-chính">Nhà 2 – Tài chính</h3>
+<p>Kim Ngưu, chủ tinh Sao Kim Nhà 6, có Sao Thổ Nhà 2. Tài chính gắn với lao động, kỹ năng, ổn định và quản trị nguồn lực. Nên xây hệ thống tài chính có kỷ luật.</p>
+<h3 id="nhà-3-giao-tiếp">Nhà 3 – Giao tiếp</h3>
+<p>Song Tử, chủ tinh Sao Thủy Nhà 4. Tư duy/giao tiếp liên hệ trải nghiệm cá nhân, gia đình và nội tâm. Viết, nghiên cứu, diễn đạt có thể giúp phát triển.</p>
+<h3 id="nhà-4-gia-đình">Nhà 4 – Gia đình</h3>
+<p>Cự Giải, chủ tinh Mặt Trăng Nhà 11. Gia đình và cộng đồng có thể là hai nguồn ảnh hưởng cảm xúc; cần mái ấm có đồng cảm và cảm giác thuộc về.</p>
+<h3 id="nhà-5-sáng-tạo-và-tình-yêu">Nhà 5 – Sáng tạo và tình yêu</h3>
+<p>Sư Tử, chủ tinh Mặt Trời nằm ngay Nhà 5. Sáng tạo, tình yêu, niềm vui và thể hiện bản thân được nhấn mạnh; Nút Bắc ở đây làm Nhà 5 quan trọng trong phát triển.</p>
+<h3 id="nhà-6-công-việc-và-sức-khỏe">Nhà 6 – Công việc và sức khỏe</h3>
+<p>Xử Nữ, chủ tinh Sao Thủy Nhà 4. Có thể cần môi trường có tổ chức, tiêu chuẩn và phát huy tư duy cá nhân. Lưu ý cầu toàn và mang áp lực công việc vào đời sống riêng.</p>
+<h3 id="nhà-7-hôn-nhân">Nhà 7 – Hôn nhân</h3>
+<p>Thiên Bình, chủ tinh Sao Kim Nhà 6. Quan hệ lâu dài gắn với đồng hành, chia sẻ trách nhiệm và hợp tác trong cuộc sống thường nhật.</p>
+<h3 id="nhà-8-tài-sản-chung-và-chuyển-hóa">Nhà 8 – Tài sản chung và chuyển hóa</h3>
+<p>Bọ Cạp, Sao Hỏa và Diêm Vương ở Nhà 8. Các chủ đề: tin tưởng, quyền lực, ranh giới, thân mật và thay đổi sâu sắc.</p>
+<h3 id="nhà-9-tri-thức">Nhà 9 – Tri thức</h3>
+<p>Nhân Mã, chủ tinh Sao Mộc Nhà 1. Học tập và mở rộng thế giới quan có thể là phần quan trọng của việc định hình bản thân.</p>
+<h3 id="nhà-10-sự-nghiệp">Nhà 10 – Sự nghiệp</h3>
+<p>Ma Kết, chủ tinh Sao Thổ Nhà 2. Sự nghiệp gắn với xây dựng giá trị, năng lực và nền tảng vật chất; thành công cần thời gian.</p>
+<h3 id="nhà-11-cộng-đồng">Nhà 11 – Cộng đồng</h3>
+<p>Bảo Bình, có Mặt Trăng, Thiên Vương và Hải Vương. Quan tâm tổ chức, mạng lưới, lý tưởng; cần phân biệt cảm giác thuộc về với hy sinh cá tính.</p>
+<h3 id="nhà-12-vô-thức">Nhà 12 – Vô thức</h3>
+<p>Song Ngư, chủ tinh Sao Mộc Nhà 1 và Hải Vương Nhà 11. Liên quan đời sống nội tâm, nhu cầu riêng tư và tự quan sát; Draconic Sun/Mercury chồng vào đây làm chủ đề tự nhận thức nổi bật.</p>
+</div></details>
+<details class="part"><summary><span>XII. TÌNH YÊU, HÔN NHÂN VÀ QUAN HỆ</span></summary><div class="body">
+<p>Natal Venus Xử Nữ Nhà 6, Mars Bọ Cạp Nhà 8, Moon Song Ngư Nhà 11; Draconic Venus Bạch Dương, Moon Thiên Bình. Các nhu cầu quan hệ nổi bật gồm tin tưởng và chiều sâu cảm xúc; công bằng và tôn trọng; không gian riêng để duy trì cá tính.</p>
+<p>Có thể vừa muốn tình yêu ổn định, vừa cần cảm giác mới mẻ và chủ động. Cần chú ý xu hướng phân tích hành vi đối phương hoặc mong người kia tự hiểu điều chưa nói.</p>
+<h2 id="kiểu-người-có-thể-bị-thu-hút">Kiểu người có thể bị thu hút</h2>
+<ul>
+<li><p>Người có chiều sâu.</p></li>
+<li><p>Người có tư duy độc lập.</p></li>
+<li><p>Người có khả năng giao tiếp.</p></li>
+<li><p>Người tôn trọng sự riêng tư.</p></li>
+<li><p>Người có mục tiêu và trách nhiệm.</p></li>
+</ul>
+<h2 id="kiểu-quan-hệ-dễ-tạo-thử-thách">Kiểu quan hệ dễ tạo thử thách</h2>
+<ul>
+<li><p>Sự gắn bó quá mức.</p></li>
+<li><p>Nhu cầu được xác nhận tình cảm.</p></li>
+<li><p>Khác biệt giữa kỳ vọng và thực tế.</p></li>
+<li><p>Quyền kiểm soát trong mối quan hệ.</p></li>
+<li><p>Nỗi sợ mất kết nối.</p></li>
+</ul>
+<p>Draconic Moon Thiên Bình Nhà 7 Natal gợi mở nhu cầu về người đồng hành biết cân bằng, hợp tác và tôn trọng. Đây là hình mẫu phát triển, không phải mô tả chắc chắn về ngoại hình, nghề nghiệp hay số phận người bạn đời.</p>
+<h2 id="có-thể-gặp-lại-người-từ-tiền-kiếp-không">Có thể gặp lại người từ tiền kiếp không?</h2>
+<p>Một số trường phái Karmic Astrology khảo sát Nút Bắc/Nút Nam giữa hai bản đồ, Sao Thổ của người này với Mặt Trăng/Sao Kim người kia, Diêm Vương với hành tinh cá nhân, hành tinh Draconic với Natal của đối phương và góc hợp ASC/DSC. Góc hợp mạnh không chứng minh hai người từng gặp nhau ở kiếp trước. Muốn nghiên cứu cần dữ liệu sinh tương đối chính xác của cả hai.</p>
+</div></details>
+<details class="part"><summary><span>XIII. SỰ NGHIỆP, TIỀN BẠC VÀ SỨ MỆNH CÁ NHÂN</span></summary><div class="body">
+<p>Ba trụ cột biểu tượng: MC Ma Kết – xây dựng thành tựu, vị trí và hệ thống; Mặt Trời Sư Tử Nhà 5 – sáng tạo, lãnh đạo và tạo dấu ấn; Draconic Jupiter Nhân Mã Nhà 9 – tri thức, giáo dục và mở rộng nhận thức.</p>
+<p>Một định hướng phát triển có thể diễn đạt: xây dựng một hệ thống có giá trị, dùng khả năng sáng tạo để tạo dấu ấn, dùng tri thức để tạo ảnh hưởng tích cực. Các lĩnh vực biểu tượng phù hợp để khảo sát gồm quản trị, giáo dục, chiến lược, phát triển tổ chức, truyền thông và nghiên cứu.</p>
+<p>Về tài chính, Sao Thổ Nhà 2 nhấn mạnh tích lũy, quản lý rủi ro và năng lực tạo thu nhập dài hạn. Không có vị trí nào đảm bảo giàu có hay thành công tự động.</p>
+</div></details>
+<details class="part"><summary><span>XIV. TỔNG HỢP GIẢ THUYẾT TIỀN KIẾP – BA ARCHETYPE</span></summary><div class="body">
+<h2 id="người-tìm-kiếm-tri-thức-và-chân-lý">1. Người tìm kiếm tri thức và chân lý</h2>
+<p>Liên hệ: Draconic Sao Mộc Nhân Mã; Draconic Sao Thổ Ma Kết; Nhà 9 Natal được kích hoạt. Hình mẫu biểu tượng của người nghiên cứu, học hỏi, truyền đạt hoặc xây dựng hệ thống tri thức. Câu hỏi: Bạn có luôn cảm thấy cần hiểu sâu hơn những điều người khác chỉ chấp nhận như sự thật?</p>
+<h2 id="người-phục-vụ-hoặc-cải-cách-cộng-đồng">2. Người phục vụ hoặc cải cách cộng đồng</h2>
+<p>Liên hệ: Nút Nam Bảo Bình Nhà 11; Thiên Vương gần Nút Nam; Mặt Trăng Natal Nhà 11. Hình mẫu biểu tượng của người gắn bó với tổ chức, cộng đồng hoặc lý tưởng lớn. Câu hỏi: Bạn có cảm thấy luôn phải có ích, giải quyết vấn đề hoặc chịu trách nhiệm cho tập thể?</p>
+<h2 id="người-mang-trách-nhiệm-với-gia-đình-và-nguồn-cội">3. Người mang trách nhiệm với gia đình và nguồn cội</h2>
+<p>Liên hệ: Draconic Diêm Vương và Chiron Cự Giải Nhà 4 Natal. Hình mẫu biểu tượng của người có mối liên hệ sâu với gia đình, nơi chốn, sự nuôi dưỡng và cảm giác thuộc về. Câu hỏi: Bạn có đang mang trách nhiệm hoặc kỳ vọng mà bản thân chưa từng chủ động lựa chọn?</p>
+<h2 id="ba-chủ-đề-nghiệp-quả">Ba chủ đề nghiệp quả</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Chủ đề</strong></th>
+<th><strong>Khuôn mẫu cần nhận diện</strong></th>
+<th><strong>Hướng phát triển</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Quyền lực</td>
+<td>Nhu cầu kiểm soát</td>
+<td>Tin tưởng và thiết lập ranh giới</td>
+</tr>
+<tr class="even">
+<td>Cộng đồng</td>
+<td>Hy sinh bản sắc</td>
+<td>Dám thể hiện cá nhân</td>
+</tr>
+<tr class="odd">
+<td>Gia đình</td>
+<td>Mang trách nhiệm quá mức</td>
+<td>Tạo nền tảng sống độc lập</td>
+</tr>
+</tbody>
+</table>
+</div></details>
+<details class="part"><summary><span>XV. HÀNH TRÌNH NÚT NAM ĐẾN NÚT BẮC</span></summary><div class="body">
+<h2 id="khuôn-mẫu-quen-thuộc-nút-nam-bảo-bình-nhà-11">Khuôn mẫu quen thuộc – Nút Nam Bảo Bình Nhà 11</h2>
+<ul>
+<li><p>Sống theo kỳ vọng tập thể.</p></li>
+<li><p>Muốn trở nên hữu ích.</p></li>
+<li><p>Đặt lý tưởng chung lên cao.</p></li>
+<li><p>Có xu hướng giữ khoảng cách cảm xúc.</p></li>
+<li><p>Muốn được chấp nhận vì sự khác biệt.</p></li>
+</ul>
+<h2 id="hướng-phát-triển-nút-bắc-sư-tử-nhà-5">Hướng phát triển – Nút Bắc Sư Tử Nhà 5</h2>
+<ul>
+<li><p>Dám thể hiện bản thân.</p></li>
+<li><p>Sáng tạo từ trái tim.</p></li>
+<li><p>Tự chịu trách nhiệm cho lựa chọn.</p></li>
+<li><p>Cho phép mình được vui.</p></li>
+<li><p>Xây dựng giá trị cá nhân.</p></li>
+</ul>
+<p>Nếu sử dụng ngôn ngữ tiền kiếp, đây là hành trình từ việc tìm kiếm vị trí trong tập thể sang trở thành một cá thể có bản sắc riêng. Không chỉ hỏi mình có thể làm gì cho người khác, mà hỏi mình muốn tạo ra điều gì; không chỉ tìm sự công nhận từ cộng đồng mà học cách tự công nhận giá trị của mình. Đây là diễn giải biểu tượng, không phải ký ức tiền kiếp được xác nhận.</p>
+</div></details>
+<details class="part"><summary><span>XVI. BỘ CÂU HỎI TỰ KHÁM PHÁ</span></summary><div class="body">
+<p><strong>1. Bạn có thường cảm thấy mình phải có ích, phải giải quyết vấn đề hoặc gánh trách nhiệm cho người khác mới có giá trị không?</strong></p>
+<blockquote>
+<p><em>Liên hệ chiêm tinh: Nút Nam Bảo Bình Nhà 11</em></p>
+</blockquote>
+<p><strong>2. Bạn có khó chịu khi không được công nhận, bị xem nhẹ hoặc không có quyền tự quyết không?</strong></p>
+<blockquote>
+<p><em>Liên hệ chiêm tinh: Mặt Trời Sư Tử – ASC Bạch Dương</em></p>
+</blockquote>
+<p><strong>3. Bạn có thường cảm thấy mình khác biệt, không hoàn toàn thuộc về một tập thể nào không?</strong></p>
+<blockquote>
+<p><em>Liên hệ chiêm tinh: Nút Nam gần Thiên Vương</em></p>
+</blockquote>
+<p><strong>4. Bạn có khó buông bỏ một mối quan hệ khi đã đặt nhiều cảm xúc vào đó không?</strong></p>
+<blockquote>
+<p><em>Liên hệ chiêm tinh: Sao Kim vuông Diêm Vương</em></p>
+</blockquote>
+<p><strong>5. Bạn có thường cảm thấy phải mạnh mẽ, không được phép yếu đuối hoặc dựa dẫm vào ai không?</strong></p>
+<blockquote>
+<p><em>Liên hệ chiêm tinh: Sao Hỏa đối đỉnh Sao Thổ</em></p>
+</blockquote>
+<p><strong>6. Bạn có cảm thấy trách nhiệm gia đình hoặc kỳ vọng từ quá khứ ảnh hưởng đến những quyết định hiện tại không?</strong></p>
+<blockquote>
+<p><em>Liên hệ chiêm tinh: Draconic Diêm Vương – Chiron Nhà 4</em></p>
+</blockquote>
+<p><strong>7. Bạn có thường bị thu hút bởi triết học, tâm lý, lịch sử, tôn giáo hoặc các hệ thống tri thức sâu sắc không?</strong></p>
+<blockquote>
+<p><em>Liên hệ chiêm tinh: Draconic Sao Mộc – Sao Thổ Nhà 9</em></p>
+</blockquote>
+<p><strong>8. Bạn có cần khoảng thời gian một mình để hiểu cảm xúc và suy nghĩ của chính mình không?</strong></p>
+<blockquote>
+<p><em>Liên hệ chiêm tinh: Draconic Mặt Trời – Sao Thủy Nhà 12</em></p>
+</blockquote>
+</div></details>
+<details class="part"><summary><span>XVII. KẾT LUẬN TỔNG HỢP</span></summary><div class="body">
+<h2 id="bốn-chủ-đề-biểu-tượng-chính">Bốn chủ đề biểu tượng chính</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Hình mẫu</strong></th>
+<th><strong>Vị trí</strong></th>
+<th><strong>Thông điệp</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Người sáng tạo</td>
+<td>Sư Tử Nhà 5</td>
+<td>Cần tạo dấu ấn riêng và sống đúng bản sắc.</td>
+</tr>
+<tr class="even">
+<td>Người chuyển hóa</td>
+<td>Bọ Cạp Nhà 8</td>
+<td>Đối diện chiều sâu, quyền lực và thay đổi.</td>
+</tr>
+<tr class="odd">
+<td>Người tìm kiếm nội tâm</td>
+<td>Song Ngư Nhà 12 Draconic</td>
+<td>Hiểu cảm xúc, lòng trắc ẩn và ý nghĩa trải nghiệm.</td>
+</tr>
+<tr class="even">
+<td>Người tìm kiếm tri thức</td>
+<td>Nhân Mã Nhà 9 Draconic</td>
+<td>Mở rộng nhận thức và biến tri thức thành giá trị thực tế.</td>
+</tr>
+</tbody>
+</table>
+<p>Thông điệp trung tâm:</p>
+<ul>
+<li><p>Từ Bảo Bình đến Sư Tử: từ tập thể đến cá nhân.</p></li>
+<li><p>Từ Nhà 8 đến Nhà 5: từ kiểm soát và chuyển hóa đến sáng tạo và niềm vui.</p></li>
+<li><p>Từ Nhà 12 đến Nhà 1: từ thế giới nội tâm đến khả năng thể hiện bản thân.</p></li>
+<li><p>Từ Nhà 9 đến Nhà 10: từ tìm kiếm tri thức đến xây dựng thành tựu.</p></li>
+</ul>
+<p>Nếu dùng ngôn ngữ tâm linh, đây là hành trình học cách không đánh mất chính mình trong khi vẫn có thể đóng góp cho thế giới.</p>
+<p><strong>Bạn không cần phải gánh vác cả thế giới mới chứng minh được rằng mình có giá trị.</strong></p>
+</div></details>
+<details class="part"><summary><span>XVIII. BẢNG ĐỐI CHIẾU NHANH</span></summary><div class="body">
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Chủ đề</strong></th>
+<th><strong>Natal</strong></th>
+<th><strong>Draconic Overlay</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Bản ngã</td>
+<td>Mặt Trời Sư Tử – Nhà 5</td>
+<td>Mặt Trời Song Ngư – Nhà 12</td>
+</tr>
+<tr class="even">
+<td>Cảm xúc</td>
+<td>Mặt Trăng Song Ngư – Nhà 11</td>
+<td>Mặt Trăng Thiên Bình – Nhà 7</td>
+</tr>
+<tr class="odd">
+<td>Tư duy</td>
+<td>Sao Thủy Sư Tử – Nhà 4</td>
+<td>Sao Thủy Song Ngư – Nhà 12</td>
+</tr>
+<tr class="even">
+<td>Tình yêu</td>
+<td>Sao Kim Xử Nữ – Nhà 6</td>
+<td>Sao Kim Bạch Dương – Nhà 1</td>
+</tr>
+<tr class="odd">
+<td>Hành động</td>
+<td>Sao Hỏa Bọ Cạp – Nhà 8</td>
+<td>Sao Hỏa Song Tử – Nhà 3</td>
+</tr>
+<tr class="even">
+<td>Mở rộng</td>
+<td>Sao Mộc Kim Ngưu – Nhà 1</td>
+<td>Sao Mộc Nhân Mã – Nhà 9</td>
+</tr>
+<tr class="odd">
+<td>Trách nhiệm</td>
+<td>Sao Thổ Kim Ngưu – Nhà 2</td>
+<td>Sao Thổ Ma Kết – Nhà 9</td>
+</tr>
+<tr class="even">
+<td>Đổi mới</td>
+<td>Thiên Vương Bảo Bình – Nhà 11</td>
+<td>Thiên Vương Thiên Bình – Nhà 6</td>
+</tr>
+<tr class="odd">
+<td>Lý tưởng</td>
+<td>Hải Vương Bảo Bình – Nhà 11</td>
+<td>Hải Vương Xử Nữ – Nhà 6</td>
+</tr>
+<tr class="even">
+<td>Chuyển hóa</td>
+<td>Diêm Vương Nhân Mã – Nhà 8</td>
+<td>Diêm Vương Cự Giải – Nhà 4</td>
+</tr>
+<tr class="odd">
+<td>Chữa lành</td>
+<td>Chiron Bọ Cạp – Nhà 8</td>
+<td>Chiron Cự Giải – Nhà 4</td>
+</tr>
+<tr class="even">
+<td>Nút Bắc</td>
+<td>Sư Tử – Nhà 5</td>
+<td>Bạch Dương – Nhà 12</td>
+</tr>
+<tr class="odd">
+<td>Nút Nam</td>
+<td>Bảo Bình – Nhà 11</td>
+<td>Thiên Bình – Nhà 6</td>
+</tr>
+</tbody>
+</table>
+</div></details>
+<details class="part"><summary><span>XIX. LƯU Ý CUỐI VỀ ĐỘ CHÍNH XÁC</span></summary><div class="body">
+<p>Bảng và luận giải trong tài liệu này phản ánh nội dung đã trao đổi dựa trên ảnh biểu đồ. Trước khi dùng cho nghiên cứu chuyên sâu, cần kiểm tra lại ngày/giờ/nơi sinh, hệ Tropical, hệ nhà Placidus, kinh độ chính xác của từng hành tinh, Nút Bắc thật hay trung bình, và toàn bộ đỉnh nhà bằng một phần mềm chiêm tinh đáng tin cậy. Các vị trí Draconic được tính bằng phép dịch kinh độ theo Nút Bắc; các nhà chồng là nhà Natal, không phải hệ nhà Draconic độc lập.</p>
+<p>Chiêm tinh là hệ thống diễn giải biểu tượng, không phải phương pháp khoa học đã được xác nhận để dự đoán tính cách, sự kiện, sức khỏe, tài chính, hôn nhân hoặc tiền kiếp.</p>
+</div></details>
+</div></section>
+<section><h2>Lưu ý về phạm vi</h2>
+<p class="note">Các diễn giải về tiền kiếp, nghiệp quả và archetype thuộc trường phái chiêm tinh tâm linh và biểu tượng. Chúng không phải dữ kiện lịch sử, chẩn đoán tâm lý hay kết luận khoa học. Số liệu được đọc từ ảnh biểu đồ (hệ Tropical, nhà Placidus); cần kiểm tra lại bằng phần mềm chiêm tinh trước khi dùng cho nghiên cứu kỹ thuật. Draconic Longitude = Natal Longitude − kinh độ Nút Bắc; nhà hiển thị là nhà Natal mà vị trí Draconic rơi vào.</p></section>
+<footer>Nguồn: tài liệu “Bản đồ sao Natal &amp; Draconic – luận giải đầy đủ”.</footer>
+</div>
+
+<script>
+const S=['Bạch Dương','Kim Ngưu','Song Tử','Cự Giải','Sư Tử','Xử Nữ','Thiên Bình','Bọ Cạp','Nhân Mã','Ma Kết','Bảo Bình','Song Ngư'];
+const SG='♈♉♊♋♌♍♎♏♐♑♒♓'.split('').map(g=>g+'\uFE0E');
+const EL=['#e5846a','#9bc17b','#e6d27a','#7fb4e5'];
+// glyph, tên, ℞, [cung,độ,phút,giây,nhà] Natal, [..] Draconic, luận Natal, luận Draconic
+const P=[
+['☉','Mặt Trời',0,[4,7,0,17,5],[11,24,4,21,12],'Sáng tạo, thể hiện cá nhân, muốn được ghi nhận. Mặt bóng là đặt giá trị bản thân vào sự công nhận.','Trắc ẩn, hướng nội, cần không gian riêng và muốn hiểu điều nằm sau bề mặt.'],
+['☽','Mặt Trăng',0,[11,2,19,50,11],[6,19,23,54,7],'Nhạy cảm, đồng cảm, cần cảm giác thuộc về trong cộng đồng.','Cần quan hệ công bằng, được lắng nghe và tôn trọng hai chiều.'],
+['☿','Sao Thủy',1,[4,0,37,25,4],[11,17,41,29,12],'Tư duy riêng, nghĩ nhiều về gia đình và quá khứ, giữ lại điều chưa nói.','Tư duy bằng hình ảnh và cảm xúc, cần thời gian một mình để phân tích.'],
+['♀','Sao Kim',1,[5,6,7,27,6],[0,23,11,31,1],'Yêu bằng hành động chăm sóc, tiêu chuẩn cao. Đừng biến tình yêu thành danh sách phải đạt.','Tình cảm chủ động, cần tự do và được yêu vì chính con người mình.'],
+['♂','Sao Hỏa',0,[7,10,40,8,8],[2,27,44,12,3],'Kiên trì, tập trung, khó buông. Sức mạnh là giữ vững mình khi không kiểm soát được hoàn cảnh.','Hành động qua trí tuệ và ngôn ngữ. Cần tránh phân tán, dùng phân tích để truyền đạt.'],
+['♃','Sao Mộc',0,[1,3,56,12,1],[8,21,0,16,9],'Phát triển qua sự ổn định, điềm tĩnh, đề cao chất lượng cuộc sống.','Triết học, giáo dục, mở rộng thế giới quan và tìm chân lý.'],
+['♄','Sao Thổ',0,[1,16,22,32,2],[9,3,26,36,9],'Bài học quản trị nguồn lực và kiên nhẫn. Giá trị bản thân khác với số tiền sở hữu.','Kỷ luật tư duy, kiểm chứng niềm tin, biến tri thức thành năng lực thực tế.'],
+['♅','Thiên Vương',1,[10,15,8,25,11],[6,2,12,29,6],'Tư duy độc lập, đổi mới, không thích khuôn mẫu cũ.','Tìm môi trường công bằng, quy trình linh hoạt, hợp tác bình đẳng.'],
+['♆','Hải Vương',1,[10,2,51,42,11],[5,19,55,46,6],'Lý tưởng hóa cộng đồng. Tránh đặt kỳ vọng quá lớn vào người mình tin tưởng.','Lý tưởng gặp thực tế: công việc có ý nghĩa. Tránh cầu toàn.'],
+['♇','Diêm Vương',1,[8,7,50,23,8],[3,24,54,27,4],'Chuyển hóa sâu về niềm tin, kiểm soát, thân mật và liên kết tài chính.','Chuyển hóa quanh gia đình, nền tảng cảm xúc và cảm giác an toàn.'],
+['⚷','Chiron',0,[7,27,35,37,8],[3,14,39,41,4],'Chủ đề tổn thương về niềm tin và nỗi sợ bị phản bội. Đây là chủ đề tự quan sát, không phải dự báo.','Nhu cầu an toàn và thuộc về, tự tạo nơi chốn bình yên.'],
+['☊','Nút Bắc',0,[4,12,55,56,5],[0,0,0,0,12],'Hướng phát triển: bản sắc cá nhân, sáng tạo, dám thể hiện mình.','Mốc gốc của bản đồ Draconic: 0° Bạch Dương.'],
+['☋','Nút Nam',0,[10,12,55,56,11],[6,0,0,0,6],'Khuôn mẫu quen thuộc: đặt tập thể lên trên cá nhân.','Đối đỉnh Nút Bắc Draconic, 0° Thiên Bình.']
+];
+const L=a=>a[0]*30+a[1]+a[2]/60+a[3]/3600;
+const NODE=L(P[11][3]),ASC=6+44/60+21/3600;
+const cu=[ASC,40,68+50/60,95+12.77/60,122+7/60,152+20/60];cu.push(...cu.map(x=>x+180));
+const AS=[[0,4,'□','3°40′','Bản ngã và động lực: ý chí mạnh, cạnh tranh, phản ứng với kiểm soát.'],[0,8,'☍','4°08′','Bản sắc và lý tưởng: sáng tạo, nhạy cảm, cần phân biệt cảm nhận với sự thật.'],[0,9,'△','0°50′','Khả năng chuyển hóa, quyết tâm, tìm nguyên nhân gốc rễ.'],[1,3,'☍','3°47′','Nhu cầu cảm xúc và cách thể hiện tình yêu: cần nói rõ nhu cầu.'],[3,9,'□','1°43′','Tình cảm mãnh liệt, gắn bó, ranh giới và quyền kiểm soát.'],[4,6,'☍','5°43′','Hành động và kiềm chế: sức bền, trách nhiệm, tránh tự trừng phạt.'],[6,7,'□','1°14′','Ổn định và đổi mới: cải tiến hệ thống mà không phá bỏ mọi thứ.'],[5,8,'□','1°04′','Niềm tin và lý tưởng: cần kế hoạch, dữ liệu và giới hạn.']];
+const AX={natal:[['ASC','Bạch Dương 06°44′','Nhà 1'],['DSC','Thiên Bình 06°44′','Nhà 7'],['MC','Ma Kết 05°12′','Nhà 10'],['IC','Cự Giải 05°12′','Nhà 4']],draconic:[['ASC','Bọ Cạp 23°48′','Nhà 8'],['DSC','Kim Ngưu 23°48′','Nhà 2'],['MC','Sư Tử 22°16′','Nhà 5'],['IC','Bảo Bình 22°16′','Nhà 11']]};
+const Q=[['Bạn có thường cảm thấy mình phải có ích, phải giải quyết vấn đề hoặc gánh trách nhiệm cho người khác mới có giá trị không?','Nút Nam Bảo Bình Nhà 11'],['Bạn có khó chịu khi không được công nhận, bị xem nhẹ hoặc không có quyền tự quyết không?','Mặt Trời Sư Tử, ASC Bạch Dương'],['Bạn có thường cảm thấy mình khác biệt, không hoàn toàn thuộc về một tập thể nào không?','Nút Nam gần Thiên Vương'],['Bạn có khó buông bỏ một mối quan hệ khi đã đặt nhiều cảm xúc vào đó không?','Sao Kim vuông Diêm Vương'],['Bạn có thường cảm thấy phải mạnh mẽ, không được phép yếu đuối hoặc dựa dẫm vào ai không?','Sao Hỏa đối đỉnh Sao Thổ'],['Bạn có cảm thấy trách nhiệm gia đình hoặc kỳ vọng từ quá khứ ảnh hưởng đến những quyết định hiện tại không?','Draconic Diêm Vương và Chiron, Nhà 4'],['Bạn có thường bị thu hút bởi triết học, tâm lý, lịch sử, tôn giáo hoặc các hệ thống tri thức sâu sắc không?','Draconic Sao Mộc và Sao Thổ, Nhà 9'],['Bạn có cần khoảng thời gian một mình để hiểu cảm xúc và suy nghĩ của chính mình không?','Draconic Mặt Trời và Sao Thủy, Nhà 12']];
+const $=s=>document.querySelector(s),NS_='http://www.w3.org/2000/svg';
+const el=(t,a={},p)=>{const e=document.createElementNS(NS_,t);for(const k in a)e.setAttribute(k,a[k]);p&&p.appendChild(e);return e};
+const pad=n=>String(n).padStart(2,'0');
+const fmt=a=>`${S[a[0]]} ${pad(a[1])}°${pad(a[2])}′${a[3]?pad(a[3])+'″':''}`;
+const ang=l=>Math.PI+(l-ASC)*Math.PI/180;
+const pt=(r,l)=>[300+r*Math.cos(ang(l)),300-r*Math.sin(ang(l))];
+const W=$('#wheel');
+// vòng hoàng đạo
+const gz=el('g',{},W);
+for(let i=0;i<12;i++){const a=i*30,b=a+30,o=l=>pt(290,l),n=l=>pt(248,l);
+el('path',{d:`M${o(a)}A290 290 0 0 0 ${o(b)}L${n(b)}A248 248 0 0 1 ${n(a)}Z`,fill:EL[i%4],'fill-opacity':.13,stroke:'rgba(224,189,111,.3)'},gz);
+const [x,y]=pt(269,a+15);const t=el('text',{x,y,fill:EL[i%4],'font-size':20,'text-anchor':'middle','dominant-baseline':'central'},gz);t.textContent=SG[i]}
+el('circle',{cx:300,cy:300,r:150,fill:'rgba(255,255,255,.02)',stroke:'rgba(224,189,111,.25)'},W);
+cu.forEach((c,i)=>{const [x1,y1]=pt(150,c),[x2,y2]=pt(248,c);el('line',{x1,y1,x2,y2,stroke:'rgba(224,189,111,'+(i%3==0?.8:.28)+')','stroke-width':i%3==0?1.6:.8},W);
+const d=(cu[(i+1)%12]-c+360)%360,[x,y]=pt(163,c+d/2);const t=el('text',{x,y,fill:'#9a94b8','font-size':11,'text-anchor':'middle','dominant-baseline':'central'},W);t.textContent=i+1});
+const ga=el('g',{},W),gp=el('g',{},W);
+const lines=AS.map(a=>el('line',{stroke:a[2]=='△'?'#6fd0c4':'#e58fb0','stroke-opacity':.5,'stroke-width':1,'stroke-dasharray':a[2]=='☍'?'5 4':''},ga));
+const ticks=P.map(()=>el('line',{stroke:'var(--acc)','stroke-opacity':.6},gp));
+const pls=P.map((p,i)=>{const g=el('g',{class:'pl'+(i==12?' sn':''),tabindex:0,role:'button','aria-label':p[1]},gp);el('circle',{r:15},g);const t=el('text',{},g);t.textContent=p[0]+'\uFE0E';
+g.onclick=()=>pick(i);g.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();pick(i)}};return g});
+const ring=el('circle',{cx:300,cy:300,r:210,fill:'none',stroke:'rgba(255,255,255,.05)'},W);W.insertBefore(ring,ga);
+// vị trí
+let T=0,spin=1,sel=0,mode='natal';
+const lonOf=i=>((L(P[i][3])-T*NODE)%360+360)%360;
+function spread(ls){const o=ls.map((l,i)=>i).sort((a,b)=>ls[a]-ls[b]),d=[...ls];
+for(let k=0;k<40;k++)for(let j=0;j<o.length;j++){const a=o[j],b=o[(j+1)%o.length];let g=(d[b]-d[a]+360)%360;if(g<9){const m=(9-g)/2;d[a]-=m;d[b]+=m}}return d}
+function draw(){const ls=P.map((p,i)=>lonOf(i)),ds=spread(ls).map(l=>l-spin*260);
+P.forEach((p,i)=>{const [x,y]=pt(211,ds[i]),[a,b]=pt(248,ls[i]),[c,d]=pt(228,ds[i]);pls[i].setAttribute('transform',`translate(${x} ${y})`);pls[i].style.opacity=1-spin;
+ticks[i].setAttribute('x1',a);ticks[i].setAttribute('y1',b);ticks[i].setAttribute('x2',c);ticks[i].setAttribute('y2',d);ticks[i].style.opacity=1-spin});
+AS.forEach((a,k)=>{const [x1,y1]=pt(150,ds[a[0]]),[x2,y2]=pt(150,ds[a[1]]);const l=lines[k];l.setAttribute('x1',x1);l.setAttribute('y1',y1);l.setAttribute('x2',x2);l.setAttribute('y2',y2);l.style.opacity=1-spin})}
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+const raf={};function tween(k,to,ms){cancelAnimationFrame(raf[k]);const f=k=='T'?T:spin,s=performance.now(),rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+(function step(n){const u=rm?1:Math.min(1,(n-s)/ms),v=f+(to-f)*ease(u);k=='T'?T=v:spin=v;draw();if(u<1)raf[k]=requestAnimationFrame(step)})(s)}
+function setMode(m){mode=m;document.body.dataset.mode=m;$('#bn').setAttribute('aria-pressed',m=='natal');$('#bd').setAttribute('aria-pressed',m=='draconic');tween('T',m=='natal'?0:1,2200);ui()}
+$('#bn').onclick=()=>setMode('natal');$('#bd').onclick=()=>setMode('draconic');
+function pos(i){const p=P[i],a=p[mode=='natal'?3:4];return `${fmt(a)} · Nhà ${a[4]}`}
+function ui(){const p=P[sel],n=mode=='natal';
+$('#det').innerHTML=`<span class="tag">${n?'Natal':'Draconic, chồng nhà Natal'}</span>${p[2]?'<span class="tag">℞ nghịch hành</span>':''}<h2>${p[0]}\uFE0E ${p[1]}</h2><div class="pos">${pos(sel)}</div><p>${n?p[5]:p[6]}</p>`;
+$('#axes').innerHTML=AX[mode].map(a=>`<div><b>${a[0]}</b> ${a[1]}<br><span style="color:var(--mute)">${a[2]}${n?'':' Natal'}</span></div>`).join('');
+document.querySelectorAll('.row').forEach((r,i)=>{r.classList.toggle('on',i==sel);r.lastChild.textContent=pos(i)});
+pls.forEach((g,i)=>g.classList.toggle('on',i==sel))}
+function pick(i){sel=i;ui()}
+$('#list').innerHTML=P.map((p,i)=>`<button class="row"><i>${p[0]}\uFE0E</i><span>${p[1]}${p[2]?' ℞':''}</span><span></span></button>`).join('');
+document.querySelectorAll('.row').forEach((r,i)=>r.onclick=()=>pick(i));
+$('#asp').innerHTML=AS.map(a=>`<div class="card"><div class="asp"><b class="${a[2]=='△'?'tr':'sq'}">${P[a[0]][0]}\uFE0E ${a[2]} ${P[a[1]][0]}\uFE0E</b><em>orb ${a[3]}</em></div><p style="margin:6px 0 0;font-size:.9rem"><b style="font-weight:500">${P[a[0]][1]} ${a[2]=='□'?'vuông':a[2]=='☍'?'đối đỉnh':'tam hợp'} ${P[a[1]][1]}.</b> ${a[4]}</p></div>`).join('');
+$('#qs').innerHTML=Q.map(q=>`<details><summary>${q[0]}</summary><p>Liên hệ chiêm tinh: ${q[1]}</p></details>`).join('');
+document.querySelectorAll('.part').forEach(d=>d.dataset.k=1);$('#oa').onclick=()=>document.querySelectorAll('.part').forEach(d=>d.open=true);$('#ca').onclick=()=>document.querySelectorAll('.part').forEach(d=>d.open=false);
+draw();ui();tween('spin',0,2600);
+</script>
+</body>
+</html>
